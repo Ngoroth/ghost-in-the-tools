@@ -1,3 +1,7 @@
 # Python bytecode caches (including wrap-up helper and tests).
 __pycache__/
 *.py[cod]
+
+# Local workflow records for the planning self-check iteration.
+/docs/changes/2026-11-25-1951-skill-self-checks.md
+/docs/workflow/archive/2026-11-25-1951-skill-self-checks/

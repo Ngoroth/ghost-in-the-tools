@@ -245,7 +245,14 @@ reviewed_revision: null
 
 Omit inapplicable fields rather than filling them with fiction. Add short code or contract examples only when they remove real ambiguity.
 
-Do not create or save a draft plan with unresolved material decisions. Ask the next focused question or recommend `$brainstorm` instead.
+Before saving, mentally walk through the draft as the implementer. For each
+task, check that the required inputs and prerequisites are available or
+accounted for, that no material choice is left to the implementer, and that
+completion has an observable result. Ask what could still be broken while
+a key check reports success; replace such a check with one that observes
+the required effect. Fill gaps from confirmed evidence. If a material
+choice remains unresolved, do not save the draft; use the decision-readiness
+gate in step 2.
 
 ### 5. Revise after independent review
 
