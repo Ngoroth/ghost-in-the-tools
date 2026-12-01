@@ -80,11 +80,10 @@ def inline_code_ranges(line):
         while before and line[before - 1] == '\\':
             before -= 1
         if (start - before) % 2:
-            return []
+            return None
         j = closing[i]
         if j is None:
-            i += 1
-            continue
+            return None
         ranges.append((start, runs[j].end()))
         i = j + 1
     return ranges
@@ -151,14 +150,25 @@ def rewrite(text, old, new, moves):
     relevant_document = old != new or any(posixpath.basename(p) in visible for p in moves)
     if relevant_document and re.search(r'\]\([ \t]*\r?\n|\]:[ \t]*\r?\n[ \t]*\S', visible):
         raise ArchiveError('unsupported multiline link in ' + old)
+    # An unmatched or escaped delimiter can change how a later line is parsed.
+    # Keep the original rewriting behavior when line-local masking is unsafe.
+    code_by_line = {}
+    for index, (line, opaque) in enumerate(lines):
+        if not opaque and '`' in line:
+            ranges = inline_code_ranges(line)
+            if ranges is None:
+                code_by_line.clear()
+                break
+            if not REFERENCE.match(line):
+                code_by_line[index] = ranges
     result = []
-    for line, opaque in lines:
+    for index, (line, opaque) in enumerate(lines):
         if opaque:
             result.append(line)
             continue
         # Refuse unsupported relevant constructs rather than silently breaking them.
         relevant = old != new or any(p in line or posixpath.basename(p) in line for p in moves)
-        code = inline_code_ranges(line) if '`' in line and not REFERENCE.match(line) else []
+        code = code_by_line.get(index, ())
         visible_line = line
         if code:
             outer = [m for m in INLINE.finditer(line) if not contained(m.span(), code)]

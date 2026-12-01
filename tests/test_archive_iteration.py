@@ -362,6 +362,7 @@ class ArchiveTests(unittest.TestCase):
         ]
         original = ''.join(f'{example} [live](../../assets/a.png#proof)\n' for example in examples)
         (self.root / 'docs/reviews/x.md').write_bytes(original.encode())
+
         before = self.snapshot()
         self.assertEqual(self.run_archive(apply=False)['status'], 'dry run')
         self.assertEqual(before, self.snapshot())
@@ -369,6 +370,14 @@ class ArchiveTests(unittest.TestCase):
         archived = self.root / 'docs/workflow/archive/iteration-1/reviews/x.md'
         expected = ''.join(f'{example} [live](../../../../../assets/a.png#proof)\n' for example in examples)
         self.assertEqual(archived.read_bytes(), expected.encode())
+
+    def test_multiline_code_does_not_hide_live_link_on_closing_line(self):
+        inbound = self.root / 'docs/testing/proof.md'
+        inbound.parent.mkdir(parents=True)
+        inbound.write_bytes(b'`intro\n` [live](../plans/x.md) `end`\n')
+        self.run_archive()
+        self.assertEqual(inbound.read_bytes(),
+                         b'`intro\n` [live](../workflow/archive/iteration-1/plans/x.md) `end`\n')
 
     def test_link_recognized_only_after_masking_fails_closed(self):
         self.put('docs/testing/proof.md', '[`x]y`](../plans/x.md)\n')
