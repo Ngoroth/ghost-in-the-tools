@@ -4,7 +4,7 @@ description: "Use to explain, select, or sequence the Ghost in the Tools skills,
 license: MIT
 metadata:
   author: "Daniil(Ngoroth)"
-  version: "2.0.6"
+  version: "2.0.7"
 ---
 
 # Workflow Guide
@@ -107,6 +107,7 @@ Enter where the request and existing evidence place the task. A settled design n
 - **Code review to validation:** require `approved` or `approved-with-notes` and no unresolved `CRITICAL` or `MAJOR` findings. Missing external evidence alone is incomplete verification, not an implementation defect; validation determines its effect on acceptance criteria.
 - **Validation to acceptance:** `PASS`, `FAIL`, and `BLOCKED` describe evidence for each criterion. The aggregate technical status (`passed`, `failed`, or `blocked`) is separate from `acceptance_status` (`not_recorded`, `accepted`, `accepted_with_limitations`, or `rejected`). Acceptance cannot turn an unexecuted or failing check into a pass. New or worsened limitations require a decision covering them. Report failures or missing evidence so the responsible party can decide the next step; validation does not launch fixes.
 - **Validation remediation:** The validator derives and reports the result from evidence, then stops; the responsible party authorizes the next action within the existing mandate. If only execution proof is missing and the reviewed scope is unchanged, obtain the missing proof and return to goal-validation without a new code review. Changes to implementation, tests, or a required validation procedure need independent convergence review before goal-validation. Continue the same artifacts and finding IDs and bounded counters; never reset them.
+- **Repeated verification setup failures:** If verification repeatedly stops before reaching the behavior under test, reassess how to obtain the evidence before another attempt. Prefer the existing verification command with the smallest separate preparation that suffices. Continue repairing the current procedure only when there is a new testable hypothesis and no simpler sufficient check. Keep the original criteria and safeguards; changes to a required validation procedure still need independent convergence review.
 - **Acceptance to closure:** use wrap-up's closure rules and reread the authoritative artifacts before writing. Rejection prevents archival; failed or blocked criteria require explicit acceptance covering every current limitation. Invoking wrap-up is not itself acceptance. Archive the selected plan and review/validation together, plus exclusively owned brainstorms, under `docs/workflow/archive/<iteration-id>/`; preserve a short `docs/changes/<iteration-id>.md` outcome and keep shared documents and active backlog in place. This cleanup is part of authorized wrap-up, not another stage or manual sorting task. Do not bulk-archive unrelated history.
 
 Publication is outside this sequence: none of these skills automatically stages, commits, pushes, merges, deploys, or publishes.
