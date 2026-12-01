@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Agent Skills-compatible coding agents; requires repository access, Python 3, and the backlog skill for agreed follow-ups."
 metadata:
   author: "Daniil(Ngoroth) and Bes"
-  version: "2.2.0"
+  version: "2.2.1"
 ---
 
 # Wrap up
@@ -79,6 +79,8 @@ SHA-256 is unchanged. Historical references in that file are intentionally retai
 The helper must refuse conflicting destinations and unsafe paths. It stores `.archive.json` integrity metadata inside each archive; when this iteration's link repairs affect an older archive or outcome, it verifies that complete older bundle before updating its affected integrity metadata. This is bookkeeping, not permission to rewrite historical findings or verdicts. Inspect the dry-run `limitations`: in a Git repository inbound references are scanned in tracked and non-ignored untracked Markdown only; ignored files, submodules, and symlink directories are not traversed. Outside Git, dependency/generated directories are also excluded. Do not claim those excluded references were checked. Single-line inline links and reference definitions (including blockquotes) are supported; relevant unsupported or ambiguous links cause a safe refusal. Fenced examples are preserved rather than rewritten.
 
 Backtick and tilde fenced blocks, including those inside nested blockquotes, are excluded from both link validation and rewriting. Multiline link examples inside these blocks remain unchanged and do not block archival; live multiline links outside them still cause a safe refusal.
+
+Recognized single-line code spans do not trigger ambiguous-link refusals merely because they contain link-like text. A live link still causes a safe refusal if its destination cannot be reliably rewritten.
 
 If Python is unavailable, the helper reports unsupported links, or a write/verification fails, preserve the source and report the exact blocker; do not substitute unverified ad-hoc deletion. Do not auto-install dependencies. Do not claim all-or-nothing crash recovery beyond the helper's documented guarantees.
 

@@ -64,6 +64,45 @@ INLINE = re.compile(r'(!?\[[^\]\n]*\]\()(?P<url><[^>\n]*>|[^\s()]+)(?P<tail>\s+[
 REFERENCE = re.compile(r'^( {0,3}(?:> ? {0,3})*\[[^\]\n]+\]:\s*)(?P<url><[^>\n]*>|[^\s]+)(?P<tail>[^\n]*)$', re.M)
 
 
+def inline_code_ranges(line):
+    runs = list(re.finditer(r'`+', line))
+    closing = [None] * len(runs)
+    nearest = {}
+    for i in range(len(runs) - 1, -1, -1):
+        width = runs[i].end() - runs[i].start()
+        closing[i] = nearest.get(width)
+        nearest[width] = i
+    ranges = []
+    i = 0
+    while i < len(runs):
+        start = runs[i].start()
+        before = start
+        while before and line[before - 1] == '\\':
+            before -= 1
+        if (start - before) % 2:
+            return []
+        j = closing[i]
+        if j is None:
+            i += 1
+            continue
+        ranges.append((start, runs[j].end()))
+        i = j + 1
+    return ranges
+
+
+def contained(span, ranges):
+    return any(a <= span[0] and span[1] <= b for a, b in ranges)
+
+
+def mask_code(line, ranges):
+    parts, cursor = [], 0
+    for start, end in ranges:
+        parts.extend((line[cursor:start], '\x01' * (end - start)))
+        cursor = end
+    parts.append(line[cursor:])
+    return ''.join(parts)
+
+
 def rewrite(text, old, new, moves):
     def url(value):
         angle = value.startswith('<') and value.endswith('>')
@@ -119,13 +158,34 @@ def rewrite(text, old, new, moves):
             continue
         # Refuse unsupported relevant constructs rather than silently breaking them.
         relevant = old != new or any(p in line or posixpath.basename(p) in line for p in moves)
-        remainder = REFERENCE.sub('', INLINE.sub('', line))
+        code = inline_code_ranges(line) if '`' in line and not REFERENCE.match(line) else []
+        visible_line = line
+        if code:
+            outer = [m for m in INLINE.finditer(line) if not contained(m.span(), code)]
+            # Backticks in recognized destinations or titles are literal.
+            suffixes = [(m.start('url'), m.end()) for m in outer]
+            code = [span for span in code if not contained(span, suffixes)]
+            visible_line = mask_code(line, code)
+            if relevant:
+                destinations = {m.span('url'): m for m in outer}
+                for match in INLINE.finditer(visible_line):
+                    original = destinations.get(match.span('url'))
+                    # The raw regex can start at a bracket in preceding code,
+                    # but it must still rewrite exactly the same destination.
+                    if (original is None or original.end() != match.end()
+                        or original['url'] != match['url']
+                        or (original.start() != match.start()
+                            and not any(a <= original.start() < b <= match.start() for a, b in code))):
+                        raise ArchiveError('unsupported ambiguous/HTML link in ' + old)
+        remainder = REFERENCE.sub('', INLINE.sub('', visible_line))
         if relevant and (re.search(r'<(?:a|img)\b', line, re.I)
-                         or re.search(r'\]\([^)\n]*\([^)\n]*\)', line)
+                         or re.search(r'\]\([^)\n]*\([^)\n]*\)', visible_line)
                          or '](' in remainder
                          or re.search(r'<(?:\.\.?/|docs/)[^>]+>', remainder)):
             raise ArchiveError('unsupported ambiguous/HTML link in ' + old)
         def sub(match):
+            if code and contained(match.span(), code):
+                return match.group()
             start, end = match.span('url')
             return match.group(0)[:start-match.start()] + url(match.group('url')) + match.group(0)[end-match.start():]
         line = INLINE.sub(sub, line)

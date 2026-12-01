@@ -352,6 +352,33 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(raced[0].read_bytes(), b'unrelated race winner')
         self.assertTrue((self.root / 'docs/plans/x.md').is_file())
 
+    def test_inline_code_preserved_while_adjacent_live_link_is_rewritten(self):
+        examples = [
+            '''`python -B -c "import runpy; runpy.run_path('.cache/a5/observe.py')['check']()"`''',
+            "`runpy.run_path(.../observe.py)['check']()`",
+            "`` `demo` ['check']() ``",
+            '`[example](../../assets/a.png)`',
+            '`[`',
+        ]
+        original = ''.join(f'{example} [live](../../assets/a.png#proof)\n' for example in examples)
+        (self.root / 'docs/reviews/x.md').write_bytes(original.encode())
+        before = self.snapshot()
+        self.assertEqual(self.run_archive(apply=False)['status'], 'dry run')
+        self.assertEqual(before, self.snapshot())
+        self.run_archive()
+        archived = self.root / 'docs/workflow/archive/iteration-1/reviews/x.md'
+        expected = ''.join(f'{example} [live](../../../../../assets/a.png#proof)\n' for example in examples)
+        self.assertEqual(archived.read_bytes(), expected.encode())
+
+    def test_link_recognized_only_after_masking_fails_closed(self):
+        self.put('docs/testing/proof.md', '[`x]y`](../plans/x.md)\n')
+        before = self.snapshot()
+        for apply in (False, True):
+            with self.subTest(apply=apply):
+                with self.assertRaisesRegex(helper.ArchiveError, 'unsupported ambiguous/HTML link'):
+                    self.run_archive(apply=apply)
+                self.assertEqual(before, self.snapshot())
+
     def test_nested_and_multiline_relevant_links_fail_closed(self):
         for text in ['[a [b]](docs/plans/x.md)\n', '[plan](\n docs/plans/x.md)\n', '<a href="docs/plans/x.md">plan</a>\n']:
             self.put('README.md', text)
