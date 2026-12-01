@@ -379,6 +379,16 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(inbound.read_bytes(),
                          b'`intro\n` [live](../workflow/archive/iteration-1/plans/x.md) `end`\n')
 
+    def test_backticks_in_html_attributes_do_not_hide_live_link(self):
+        prefix = '<span title=">`">left</span> [live]('
+        suffix = ') <span title="`">right</span>\n'
+        path = self.root / 'docs/testing/proof.md'
+        path.parent.mkdir(parents=True)
+        path.write_bytes((prefix + '../plans/x.md' + suffix).encode())
+        self.run_archive()
+        expected = prefix + '../workflow/archive/iteration-1/plans/x.md' + suffix
+        self.assertEqual(path.read_bytes(), expected.encode())
+
     def test_link_recognized_only_after_masking_fails_closed(self):
         self.put('docs/testing/proof.md', '[`x]y`](../plans/x.md)\n')
         before = self.snapshot()

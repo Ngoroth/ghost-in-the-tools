@@ -153,7 +153,13 @@ def rewrite(text, old, new, moves):
     # An unmatched or escaped delimiter can change how a later line is parsed.
     # Keep the original rewriting behavior when line-local masking is unsafe.
     code_by_line = {}
+    # Backticks in angle tokens (including quoted HTML attributes) are
+    # literal. Do not let them pair across a live Markdown link.
+    angle_backticks = any('`' in token.group() for token in re.finditer(
+        r'''<(?:[^<>"']|"[^"]*"|'[^']*')*>''', visible)) if '`' in visible else False
     for index, (line, opaque) in enumerate(lines):
+        if angle_backticks:
+            break
         if not opaque and '`' in line:
             ranges = inline_code_ranges(line)
             if ranges is None:

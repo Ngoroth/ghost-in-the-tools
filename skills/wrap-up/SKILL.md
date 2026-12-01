@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Agent Skills-compatible coding agents; requires repository access, Python 3, and the backlog skill for agreed follow-ups."
 metadata:
   author: "Daniil(Ngoroth) and Bes"
-  version: "2.2.2"
+  version: "2.2.3"
 ---
 
 # Wrap up
