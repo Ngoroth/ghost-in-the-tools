@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Agent Skills-compatible coding agents; requires repository access and native subagent delegation permitted for the selected scope."
 metadata:
   author: "Daniil(Ngoroth) and Bes"
-  version: "2.2.1"
+  version: "2.3.0"
 ---
 
 # Planning
@@ -57,14 +57,14 @@ Create a concrete implementation plan grounded in the current repository. Planni
   and verify decisive source references yourself. Reconcile conflicting
   findings. Identify which subagent investigated each area when summarizing
   the research. Do not invent paths or commands.
-- Perform fresh delegated research for each new planning invocation.
-  Prior research summaries may guide the investigation, but do not satisfy
-  this invocation's research gate.
-  Within the same ongoing invocation, do not repeat completed investigations
-  after every clarification. Investigate additional areas only when new
-  decisions, scope changes, repository changes, or conflicting evidence
-  make them relevant.
-- If delegation is unavailable, fails, or is prohibited by higher-priority
+- Before dispatch, check the same task's brainstorm findings. Reuse an area
+  only if you can identify its delegated source, verify the cited code and
+  contracts against the current tree, and confirm the findings cover the
+  planning question. A design summary alone is insufficient. Distinguish
+  reused findings from new investigations. If everything checks out, no
+  new dispatch is needed. Delegate only missing, changed, disputed or
+  unverifiable areas, including after clarification.
+- If required delegation is unavailable, fails, or is prohibited by higher-priority
   policy for this scope, report the exact limitation and stop before decision
   clarification or plan writing. Do not silently substitute solo research,
   claim unperformed delegation, or manufacture additional tasks to make
