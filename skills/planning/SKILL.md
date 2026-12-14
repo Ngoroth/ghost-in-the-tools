@@ -146,7 +146,7 @@ Carry material, agreed architectural constraints into `Context and constraints` 
 
 Tasks may describe already-decided runtime behavior such as error handling, retries, or a fixed fallback. They must not branch into competing implementation paths or ask the implementer to select one. If feasibility of the chosen approach is not established and failure would require a different plan, stop and resolve that feasibility before writing this implementation plan.
 
-For each code change, identify the behavior at risk and the existing check that would catch a regression. Add or extend a test only for an uncovered failure, or explain why automation does not apply. Keep manual or external actions separate from repository implementation tasks.
+For every code-changing task, include tests or explain why no automated test applies. Keep manual or external actions separate from repository implementation tasks.
 
 Use Testing Trophy as the default testing strategy, not a test-count quota.
 Prioritize integration coverage for changed component interactions, using
@@ -223,7 +223,7 @@ reviewed_revision: null
 
 - [ ] implement the scoped change
 - [ ] handle specified errors and edge cases
-- [ ] reuse adequate checks; add or extend a test only for a named coverage gap
+- [ ] add or update relevant tests
 - [ ] run `<exact command>`
 - [ ] verify `<observable result>`
 
