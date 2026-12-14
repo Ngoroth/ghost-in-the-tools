@@ -4,7 +4,7 @@ description: "Use to explain, select, or sequence the Ghost in the Tools skills,
 license: MIT
 metadata:
   author: "Daniil(Ngoroth)"
-  version: "2.0.7"
+  version: "2.1.0"
 ---
 
 # Workflow Guide
@@ -13,9 +13,9 @@ Guide use of the Ghost in the Tools skill set. Identify the appropriate skill, i
 
 Brainstorm and planning require the environment to provide permitted native
 read-only subagent research. This guide does not launch that research;
-the invoked skill owns its research gate. Each new invocation requires fresh
-research; continuing the same invocation requires additional investigation
-only when relevant decisions, scope, repository state, or evidence change.
+the invoked skill owns its research gate. Each new brainstorm starts fresh.
+Planning can reuse verified delegated findings from that task’s brainstorm;
+delegate only the gaps. Recheck affected areas when scope or evidence changes.
 
 ## Use the guide
 

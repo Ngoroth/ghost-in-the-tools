@@ -4,12 +4,11 @@ A small, repository-native skill set for responsibility-driven, AI-assisted soft
 
 The workflow keeps decisions and evidence in ordinary Markdown files inside the project repository. It does not require a specific terminal, session manager, orchestration framework, or automatic Git workflow.
 
-Brainstorm and planning require fresh native read-only subagent research
-for each new invocation before design or plan decisions. They remain
-independent of a particular harness, but cannot proceed past that research
-gate when delegation is unavailable, fails, or is prohibited for the selected
-scope. Continuing the same invocation does not repeat completed research
-unless relevant decisions, scope, repository state, or evidence change.
+Each new brainstorm requires fresh native read-only subagent research.
+Planning may reuse that task’s delegated findings after verifying their
+source, relevance and current repository evidence. Delegate only unresolved
+areas. Both stages stop if required research cannot be completed. Revisit
+completed work only when relevant decisions, scope, code or evidence change.
 
 ## Workflow
 
