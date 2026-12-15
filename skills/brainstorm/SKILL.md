@@ -17,11 +17,21 @@ Turn a rough idea into a repository-grounded design through a concise, collabora
 - Treat the repository as read-only until the final brainstorm record is written.
 - Required decisions belong to the responsible party identified by the user's chosen process or supplied task context, whether a person or automated participant. Executing this skill does not confer that authority; report missing responsibility or decisions and reuse applicable decisions already supplied.
 - Use plain language in the user dialogue. Explain proposals through what the user will do, what result they will get, and the consequences of each choice. Use technical terms only when needed to make a decision, and briefly explain them. Make questions answerable without knowing the project's internal architecture.
-- Ask at most one question per message, only when its answer can materially change the design. Prefer 2-4 choices when useful and put the recommendation first.
+- Ask only when the answer can materially change the design.
 - Reuse information and decisions already provided; do not ask for the same information or approval again unless new evidence changes it.
 - Distinguish repository facts, agent recommendations, and decisions from the responsible party.
 - Keep scope minimal and apply YAGNI.
 - Do not modify code, tests, configuration, or plans. Do not commit, push, or implement under this skill; subsequent work requires applicable authorization from the responsible party.
+
+## Decision cards
+
+Ask simple, self-contained questions directly. If a decision would require rereading the conversation, use a short Markdown card:
+
+- **Topic** — in 1–2 sentences, recall the goal, relevant facts or agreements, and what depends on the answer.
+- **Question** — ask for one concrete decision.
+- **Options** — when useful, label 2–4 choices A, B, etc. State the consequence of each choice and put the recommendation first with a reason. Accept a custom answer.
+
+Group independent clarifications in one numbered message so a reply like `1A, 2B` works. Wait to ask follow-ups that depend on an answer. Leave skipped decisions open. Keep optional remarks and change summaries separate from requests for a decision.
 
 ## Workflow
 
@@ -68,7 +78,6 @@ Turn a rough idea into a repository-grounded design through a concise, collabora
 
 ### 2. Clarify
 
-- Ask only questions whose answers can materially change the design.
 - Focus on scope, users, integration points, compatibility, failure behavior, and verification.
 - Establish the intended quality level when it affects the design: technical prototype, personal-use tool, or release-ready product. For UI work, agree on interface language, the main user flow, and a lightweight sketch or reference when needed. For quality-sensitive output, agree on representative examples and an acceptable outcome. Do not invent approval or require irrelevant design documents.
 - Challenge assumptions politely.

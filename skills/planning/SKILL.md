@@ -17,7 +17,7 @@ Create a concrete implementation plan grounded in the current repository. Planni
 - Treat the repository as read-only except for the final plan file under `docs/plans/`.
 - Required decisions belong to the responsible party identified by the user's chosen process or supplied task context, whether a person or automated participant. Executing this skill does not confer that authority; report missing responsibility or decisions and reuse applicable decisions already supplied.
 - Reuse approved decisions from the conversation and any relevant brainstorm record. Do not reopen settled questions without new evidence.
-- Ask exactly one meaningful question per message and only when the answer can change the plan.
+- Ask only when the answer can materially change the plan.
 - Write a plan only after every material decision that can change its scope, approach, task graph, dependencies, compatibility, failure behavior, or acceptance criteria is settled. Do not use the plan to make those decisions later.
 - A plan must be linear and executable as written. Do not include alternative approaches, `TBD`, "choose during implementation", decision gates, or conditional task branches whose outcome changes downstream implementation.
 - Distinguish repository facts, agent recommendations, assumptions, and decisions from the responsible party.
@@ -25,6 +25,16 @@ Create a concrete implementation plan grounded in the current repository. Planni
 - Never require the implementer to guess when work is complete. Give every task explicit, observable completion criteria.
 - Keep plan authorship separate from review: the planning session changes plan content, while an independent review session changes only review metadata and `PLAN-REVIEW` annotations.
 - Do not modify source, tests, or configuration. Do not commit, push, or implement under this skill; subsequent work requires applicable authorization from the responsible party.
+
+## Decision cards
+
+Ask simple, self-contained questions directly. If a decision would require rereading the conversation, use a short Markdown card:
+
+- **Topic** — in 1–2 sentences, recall the goal, relevant facts or agreements, and what depends on the answer.
+- **Question** — ask for one concrete decision.
+- **Options** — when useful, label 2–4 choices A, B, etc. State the consequence of each choice and put the recommendation first with a reason. Accept a custom answer.
+
+Group independent clarifications in one numbered message so a reply like `1A, 2B` works. Wait to ask follow-ups that depend on an answer. Leave skipped decisions open. Keep optional remarks and change summaries separate from requests for a decision.
 
 ## Workflow
 
@@ -72,8 +82,6 @@ Create a concrete implementation plan grounded in the current repository. Planni
 
 ### 2. Pass the decision-readiness gate
 
-Ask one question at a time when required. Prefer 2-4 concrete choices and put the recommendation first.
-
 When explaining an unresolved issue that affects planning, distinguish:
 
 - **Ambiguity:** multiple plausible interpretations would change the plan.
@@ -110,7 +118,7 @@ Before writing, confirm that the selected scope and approach already determine:
 - compatibility, migration, persistence, security, privacy, and failure behavior where relevant;
 - rollout, rollback, external prerequisites, verification strategy, and the observable quality bar.
 
-Resolve a single isolated gap by asking the responsible party one focused question. When several connected decisions remain, alternatives require design tradeoffs, or feasibility evidence is missing, recommend `$brainstorm` and stop without creating a plan. State exactly which decisions or evidence the brainstorm must settle.
+Ask the responsible party one focused question per isolated gap. When several connected decisions remain, alternatives require design tradeoffs, or feasibility evidence is missing, recommend `$brainstorm` and stop without creating a plan. State exactly which decisions or evidence the brainstorm must settle.
 
 If the responsible party intentionally defers a material decision, do not move it into the plan. Explain that planning is blocked until the decision is made or the undecided work is removed from the plan's scope.
 
